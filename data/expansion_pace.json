@@ -4,7 +4,7 @@
       "next_tile": 55,
       "delay_seconds": 120,
       "successes": 55,
-      "failures": 54
+      "failures": 55
     },
     "rivers": {
       "next_tile": 0,
@@ -20,15 +20,6 @@
     }
   },
   "history": [
-    {
-      "layer": "launches",
-      "tile": 8,
-      "seconds": 6.75,
-      "bytes": 0,
-      "features": 0,
-      "added": 0,
-      "result": "HTTP Error 504: Gateway Timeout"
-    },
     {
       "layer": "gauges",
       "tile": 176,
@@ -1099,12 +1090,21 @@
       "features": 0,
       "added": 0,
       "result": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "layer": "launches",
+      "tile": 55,
+      "seconds": 54.52,
+      "bytes": 0,
+      "features": 0,
+      "added": 0,
+      "result": "HTTP Error 504: Gateway Timeout"
     }
   ],
   "last_run": {
     "requests": 1,
     "bytes": 0,
-    "elapsed_seconds": 5.7,
+    "elapsed_seconds": 59.5,
     "probe": false
   }
 }
