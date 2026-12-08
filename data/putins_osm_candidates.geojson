@@ -2353,11 +2353,12 @@
         "source_url": "https://www.openstreetmap.org/node/3386362580",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": "put_in",
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -5438,11 +5439,12 @@
         "source_url": "https://www.openstreetmap.org/node/12184609390",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": "put_in",
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -5462,11 +5464,12 @@
         "source_url": "https://www.openstreetmap.org/node/12185013623",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": "put_in",
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -7130,11 +7133,12 @@
         "source_url": "https://www.openstreetmap.org/node/13764207533",
         "verification": "candidate_review",
         "access": "permissive",
-        "leisure": null,
         "waterway": "access_point",
+        "leisure": null,
         "canoe": "permissive",
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -29618,11 +29622,12 @@
         "source_url": "https://www.openstreetmap.org/node/232353553",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "wisconsin",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -30246,11 +30251,12 @@
         "source_url": "https://www.openstreetmap.org/node/3179900668",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "wisconsin",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -30270,11 +30276,12 @@
         "source_url": "https://www.openstreetmap.org/node/3179900670",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "wisconsin",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -31085,11 +31092,12 @@
         "source_url": "https://www.openstreetmap.org/node/5059441984",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "wisconsin",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -37640,6 +37648,81 @@
         "name": "Whitney's Landing",
         "source": "OpenStreetMap",
         "source_url": "https://www.openstreetmap.org/way/588201321",
+        "verification": "candidate_review",
+        "access": "unknown",
+        "waterway": null,
+        "leisure": null,
+        "canoe": null,
+        "kayak": null,
+        "sport": null,
+        "description": null,
+        "match_type": "launch_name"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.4025844,
+          42.1386357
+        ]
+      },
+      "properties": {
+        "id": "osm-node-153346757",
+        "name": "The Landings",
+        "source": "OpenStreetMap",
+        "source_url": "https://www.openstreetmap.org/node/153346757",
+        "verification": "candidate_review",
+        "access": "unknown",
+        "waterway": null,
+        "leisure": null,
+        "canoe": null,
+        "kayak": null,
+        "sport": null,
+        "description": null,
+        "match_type": "launch_name"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.4028624,
+          42.1430801
+        ]
+      },
+      "properties": {
+        "id": "osm-node-369054578",
+        "name": "Landings Condominium Airport",
+        "source": "OpenStreetMap",
+        "source_url": "https://www.openstreetmap.org/node/369054578",
+        "verification": "candidate_review",
+        "access": "unknown",
+        "waterway": null,
+        "leisure": null,
+        "canoe": null,
+        "kayak": null,
+        "sport": null,
+        "description": null,
+        "match_type": "launch_name"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.64675008857142,
+          41.8970049
+        ]
+      },
+      "properties": {
+        "id": "osm-way-1316242986",
+        "name": "Halstead Landing",
+        "source": "OpenStreetMap",
+        "source_url": "https://www.openstreetmap.org/way/1316242986",
         "verification": "candidate_review",
         "access": "unknown",
         "waterway": null,
