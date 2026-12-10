@@ -1,10 +1,10 @@
 {
   "layers": {
     "launches": {
-      "next_tile": 60,
+      "next_tile": 64,
       "delay_seconds": 120,
-      "successes": 60,
-      "failures": 59
+      "successes": 64,
+      "failures": 60
     },
     "rivers": {
       "next_tile": 0,
@@ -20,51 +20,6 @@
     }
   },
   "history": [
-    {
-      "layer": "gauges",
-      "tile": 185,
-      "seconds": 0.34,
-      "bytes": 81659,
-      "features": 40,
-      "added": 40,
-      "result": "ok"
-    },
-    {
-      "layer": "gauges",
-      "tile": 186,
-      "seconds": 0.31,
-      "bytes": 31543,
-      "features": 15,
-      "added": 15,
-      "result": "ok"
-    },
-    {
-      "layer": "gauges",
-      "tile": 187,
-      "seconds": 0.29,
-      "bytes": 13874,
-      "features": 6,
-      "added": 6,
-      "result": "ok"
-    },
-    {
-      "layer": "gauges",
-      "tile": 188,
-      "seconds": 0.27,
-      "bytes": 26243,
-      "features": 12,
-      "added": 12,
-      "result": "ok"
-    },
-    {
-      "layer": "gauges",
-      "tile": 189,
-      "seconds": 0.23,
-      "bytes": 11726,
-      "features": 5,
-      "added": 4,
-      "result": "ok"
-    },
     {
       "layer": "gauges",
       "tile": 190,
@@ -1099,12 +1054,57 @@
       "features": 0,
       "added": 0,
       "result": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "layer": "launches",
+      "tile": 60,
+      "seconds": 29.95,
+      "bytes": 6741,
+      "features": 6,
+      "added": 6,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 61,
+      "seconds": 37.05,
+      "bytes": 287,
+      "features": 0,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 62,
+      "seconds": 36.84,
+      "bytes": 603,
+      "features": 2,
+      "added": 2,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 63,
+      "seconds": 39.28,
+      "bytes": 12867,
+      "features": 8,
+      "added": 8,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 64,
+      "seconds": 0.34,
+      "bytes": 0,
+      "features": 0,
+      "added": 0,
+      "result": "HTTP Error 502: Bad Gateway"
     }
   ],
   "last_run": {
     "requests": 5,
-    "bytes": 82670,
-    "elapsed_seconds": 172.7,
+    "bytes": 20498,
+    "elapsed_seconds": 168.5,
     "probe": false
   }
 }
