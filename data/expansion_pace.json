@@ -1,10 +1,10 @@
 {
   "layers": {
     "launches": {
-      "next_tile": 64,
+      "next_tile": 65,
       "delay_seconds": 120,
-      "successes": 64,
-      "failures": 60
+      "successes": 65,
+      "failures": 61
     },
     "rivers": {
       "next_tile": 0,
@@ -20,24 +20,6 @@
     }
   },
   "history": [
-    {
-      "layer": "gauges",
-      "tile": 190,
-      "seconds": 0.3,
-      "bytes": 84720,
-      "features": 40,
-      "added": 38,
-      "result": "ok"
-    },
-    {
-      "layer": "gauges",
-      "tile": 191,
-      "seconds": 0.26,
-      "bytes": 1506,
-      "features": 0,
-      "added": 0,
-      "result": "ok"
-    },
     {
       "layer": "gauges",
       "tile": 192,
@@ -1099,12 +1081,30 @@
       "features": 0,
       "added": 0,
       "result": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "layer": "launches",
+      "tile": 64,
+      "seconds": 35.06,
+      "bytes": 10993,
+      "features": 12,
+      "added": 12,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 65,
+      "seconds": 55.39,
+      "bytes": 0,
+      "features": 0,
+      "added": 0,
+      "result": "The read operation timed out"
     }
   ],
   "last_run": {
-    "requests": 5,
-    "bytes": 20498,
-    "elapsed_seconds": 168.5,
+    "requests": 2,
+    "bytes": 10993,
+    "elapsed_seconds": 100.5,
     "probe": false
   }
 }
