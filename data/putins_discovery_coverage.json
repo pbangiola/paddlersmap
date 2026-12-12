@@ -1,49 +1,35 @@
 {
   "method": "OSM map API stream corridor rectangles",
   "total_rectangles": 3292,
-  "completed_rectangles": 353,
-  "remaining_rectangles": 2939,
+  "completed_rectangles": 370,
+  "remaining_rectangles": 2922,
   "attempted_this_run": 21,
   "failed_this_run": [
     {
       "rectangle": [
-        -2209,
-        1051
-      ],
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "rectangle": [
-        -2198,
-        1073
-      ],
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "rectangle": [
-        -2194,
+        -2193,
         1046
       ],
       "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "rectangle": [
-        -2197,
+        -2201,
         1073
       ],
       "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "rectangle": [
-        -2199,
-        1073
+        -2209,
+        1068
       ],
       "error": "HTTP Error 429: Too Many Requests"
     }
   ],
-  "unresolved_failures": 5,
+  "unresolved_failures": 3,
   "gowe_found_in_current_run": true,
-  "bytes_downloaded": 310665383,
+  "bytes_downloaded": 275221705,
   "candidate_count": 1562,
   "complete_region": false,
   "warning": "Unverified OSM access candidates; river navigability and public access not established"
