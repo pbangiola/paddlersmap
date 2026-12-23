@@ -4,7 +4,7 @@
       "next_tile": 73,
       "delay_seconds": 120,
       "successes": 73,
-      "failures": 73
+      "failures": 74
     },
     "rivers": {
       "next_tile": 0,
@@ -20,15 +20,6 @@
     }
   },
   "history": [
-    {
-      "layer": "launches",
-      "tile": 12,
-      "seconds": 38.78,
-      "bytes": 1511,
-      "features": 1,
-      "added": 1,
-      "result": "ok"
-    },
     {
       "layer": "launches",
       "tile": 13,
@@ -1099,12 +1090,21 @@
       "features": 0,
       "added": 0,
       "result": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "layer": "launches",
+      "tile": 73,
+      "seconds": 0.65,
+      "bytes": 0,
+      "features": 0,
+      "added": 0,
+      "result": "HTTP Error 502: Bad Gateway"
     }
   ],
   "last_run": {
-    "requests": 2,
-    "bytes": 72031,
-    "elapsed_seconds": 54.3,
+    "requests": 1,
+    "bytes": 0,
+    "elapsed_seconds": 5.6,
     "probe": false
   }
 }
