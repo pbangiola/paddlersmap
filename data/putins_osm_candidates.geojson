@@ -1165,12 +1165,13 @@
         "source_url": "https://www.openstreetmap.org/node/1573547289",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "illinois",
-        "match_type": "access_tag"
+        "sport": null,
+        "description": null,
+        "match_type": "launch_name"
       }
     },
     {
@@ -2651,11 +2652,12 @@
         "source_url": "https://www.openstreetmap.org/node/4025361713",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -2675,11 +2677,12 @@
         "source_url": "https://www.openstreetmap.org/node/4025361716",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -2699,11 +2702,12 @@
         "source_url": "https://www.openstreetmap.org/node/4025376058",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -3634,11 +3638,12 @@
         "source_url": "https://www.openstreetmap.org/node/7194066474",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -3658,11 +3663,12 @@
         "source_url": "https://www.openstreetmap.org/node/7194066476",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -3999,11 +4005,12 @@
         "source_url": "https://www.openstreetmap.org/node/8821997927",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -4856,11 +4863,12 @@
         "source_url": "https://www.openstreetmap.org/node/11035537591",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -5098,11 +5106,12 @@
         "source_url": "https://www.openstreetmap.org/node/12014021175",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -5594,12 +5603,13 @@
         "source_url": "https://www.openstreetmap.org/node/12255476259",
         "verification": "candidate_review",
         "access": "yes",
-        "leisure": null,
         "waterway": "access_point",
+        "leisure": null,
         "canoe": "yes",
         "kayak": null,
-        "state_extract": "illinois",
-        "match_type": "access_tag"
+        "sport": null,
+        "description": null,
+        "match_type": "launch_name"
       }
     },
     {
@@ -6275,11 +6285,12 @@
         "source_url": "https://www.openstreetmap.org/node/13735451039",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": null,
         "waterway": "access_point",
+        "leisure": null,
         "canoe": "yes",
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -6299,11 +6310,12 @@
         "source_url": "https://www.openstreetmap.org/node/13735451056",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": null,
         "waterway": "access_point",
+        "leisure": null,
         "canoe": "yes",
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -7168,11 +7180,12 @@
         "source_url": "https://www.openstreetmap.org/node/13981785036",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": "put_in",
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -8878,11 +8891,12 @@
         "source_url": "https://www.openstreetmap.org/way/399862679",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -8902,11 +8916,12 @@
         "source_url": "https://www.openstreetmap.org/way/399862681",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -9243,11 +9258,12 @@
         "source_url": "https://www.openstreetmap.org/way/627698630",
         "verification": "candidate_review",
         "access": "unknown",
-        "leisure": "slipway",
         "waterway": null,
+        "leisure": "slipway",
         "canoe": null,
         "kayak": null,
-        "state_extract": "illinois",
+        "sport": null,
+        "description": null,
         "match_type": "access_tag"
       }
     },
@@ -37951,6 +37967,31 @@
         "name": "The Landing at Park Shore",
         "source": "OpenStreetMap",
         "source_url": "https://www.openstreetmap.org/way/373904652",
+        "verification": "candidate_review",
+        "access": "unknown",
+        "waterway": null,
+        "leisure": null,
+        "canoe": null,
+        "kayak": null,
+        "sport": null,
+        "description": null,
+        "match_type": "launch_name"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.61643239,
+          41.87549051
+        ]
+      },
+      "properties": {
+        "id": "osm-way-395681262",
+        "name": "Queen's Landing Concession",
+        "source": "OpenStreetMap",
+        "source_url": "https://www.openstreetmap.org/way/395681262",
         "verification": "candidate_review",
         "access": "unknown",
         "waterway": null,

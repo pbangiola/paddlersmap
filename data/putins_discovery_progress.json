@@ -1,6 +1,18 @@
 {
   "completed": [
     [
+      -2213,
+      1059
+    ],
+    [
+      -2213,
+      1060
+    ],
+    [
+      -2212,
+      1054
+    ],
+    [
       -2212,
       1055
     ],
@@ -163,6 +175,10 @@
     [
       -2210,
       1068
+    ],
+    [
+      -2209,
+      1049
     ],
     [
       -2209,
@@ -231,6 +247,10 @@
     [
       -2209,
       1069
+    ],
+    [
+      -2208,
+      1048
     ],
     [
       -2208,
@@ -499,6 +519,10 @@
     [
       -2206,
       1071
+    ],
+    [
+      -2206,
+      1072
     ],
     [
       -2205,
@@ -703,6 +727,14 @@
     [
       -2204,
       1072
+    ],
+    [
+      -2204,
+      1073
+    ],
+    [
+      -2203,
+      1045
     ],
     [
       -2203,
@@ -1139,6 +1171,10 @@
     [
       -2200,
       1073
+    ],
+    [
+      -2200,
+      1074
     ],
     [
       -2199,
@@ -1618,6 +1654,10 @@
     ],
     [
       -2193,
+      1045
+    ],
+    [
+      -2193,
       1046
     ],
     [
@@ -1651,13 +1691,22 @@
     [
       -2192,
       1048
+    ],
+    [
+      -2191,
+      1046
     ]
   ],
   "failures": {
-    "-2200,1074": "HTTP Error 429: Too Many Requests",
-    "-2191,1046": "HTTP Error 429: Too Many Requests",
-    "-2212,1054": "HTTP Error 429: Too Many Requests",
-    "-2193,1045": "HTTP Error 429: Too Many Requests"
+    "-2201,1074": "HTTP Error 429: Too Many Requests",
+    "-2213,1058": "HTTP Error 429: Too Many Requests",
+    "-2213,1061": "HTTP Error 429: Too Many Requests",
+    "-2210,1050": "HTTP Error 429: Too Many Requests",
+    "-2212,1065": "HTTP Error 429: Too Many Requests",
+    "-2211,1067": "HTTP Error 429: Too Many Requests",
+    "-2207,1047": "HTTP Error 429: Too Many Requests",
+    "-2198,1044": "HTTP Error 429: Too Many Requests",
+    "-2213,1057": "HTTP Error 429: Too Many Requests"
   },
   "total_rectangles": 3292
 }
