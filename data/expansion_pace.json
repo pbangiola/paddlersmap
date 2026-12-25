@@ -1,9 +1,9 @@
 {
   "layers": {
     "launches": {
-      "next_tile": 85,
-      "delay_seconds": 103.3,
-      "successes": 85,
+      "next_tile": 109,
+      "delay_seconds": 17.33,
+      "successes": 109,
       "failures": 75
     },
     "rivers": {
@@ -20,222 +20,6 @@
     }
   },
   "history": [
-    {
-      "layer": "launches",
-      "tile": 19,
-      "seconds": 27.88,
-      "bytes": 5690,
-      "features": 12,
-      "added": 12,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 20,
-      "seconds": 33.54,
-      "bytes": 1440,
-      "features": 1,
-      "added": 1,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 21,
-      "seconds": 0.72,
-      "bytes": 0,
-      "features": 0,
-      "added": 0,
-      "result": "HTTP Error 502: Bad Gateway"
-    },
-    {
-      "layer": "launches",
-      "tile": 21,
-      "seconds": 30.09,
-      "bytes": 4984,
-      "features": 1,
-      "added": 1,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 22,
-      "seconds": 36.46,
-      "bytes": 704,
-      "features": 2,
-      "added": 2,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 23,
-      "seconds": 29.26,
-      "bytes": 413,
-      "features": 1,
-      "added": 1,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 24,
-      "seconds": 36.79,
-      "bytes": 287,
-      "features": 0,
-      "added": 0,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 25,
-      "seconds": 27.79,
-      "bytes": 734,
-      "features": 0,
-      "added": 0,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 26,
-      "seconds": 36.25,
-      "bytes": 518,
-      "features": 1,
-      "added": 1,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 27,
-      "seconds": 30.04,
-      "bytes": 1110,
-      "features": 2,
-      "added": 2,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 28,
-      "seconds": 0.41,
-      "bytes": 0,
-      "features": 0,
-      "added": 0,
-      "result": "HTTP Error 502: Bad Gateway"
-    },
-    {
-      "layer": "launches",
-      "tile": 28,
-      "seconds": 55.5,
-      "bytes": 0,
-      "features": 0,
-      "added": 0,
-      "result": "The read operation timed out"
-    },
-    {
-      "layer": "launches",
-      "tile": 28,
-      "seconds": 28.89,
-      "bytes": 287,
-      "features": 0,
-      "added": 0,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 29,
-      "seconds": 0.41,
-      "bytes": 0,
-      "features": 0,
-      "added": 0,
-      "result": "HTTP Error 502: Bad Gateway"
-    },
-    {
-      "layer": "launches",
-      "tile": 29,
-      "seconds": 36.18,
-      "bytes": 419,
-      "features": 1,
-      "added": 1,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 30,
-      "seconds": 41.87,
-      "bytes": 464,
-      "features": 1,
-      "added": 1,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 31,
-      "seconds": 25.77,
-      "bytes": 1799,
-      "features": 5,
-      "added": 5,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 32,
-      "seconds": 0.42,
-      "bytes": 0,
-      "features": 0,
-      "added": 0,
-      "result": "HTTP Error 502: Bad Gateway"
-    },
-    {
-      "layer": "launches",
-      "tile": 32,
-      "seconds": 26.77,
-      "bytes": 287,
-      "features": 0,
-      "added": 0,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 33,
-      "seconds": 0.37,
-      "bytes": 0,
-      "features": 0,
-      "added": 0,
-      "result": "HTTP Error 502: Bad Gateway"
-    },
-    {
-      "layer": "launches",
-      "tile": 33,
-      "seconds": 41.7,
-      "bytes": 287,
-      "features": 0,
-      "added": 0,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 34,
-      "seconds": 32.87,
-      "bytes": 15598,
-      "features": 5,
-      "added": 5,
-      "result": "ok"
-    },
-    {
-      "layer": "launches",
-      "tile": 35,
-      "seconds": 0.31,
-      "bytes": 0,
-      "features": 0,
-      "added": 0,
-      "result": "HTTP Error 502: Bad Gateway"
-    },
-    {
-      "layer": "launches",
-      "tile": 35,
-      "seconds": 35.67,
-      "bytes": 23548,
-      "features": 11,
-      "added": 11,
-      "result": "ok"
-    },
     {
       "layer": "launches",
       "tile": 36,
@@ -1099,12 +883,228 @@
       "features": 0,
       "added": 0,
       "result": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "layer": "launches",
+      "tile": 85,
+      "seconds": 0.62,
+      "bytes": 294,
+      "features": 0,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 86,
+      "seconds": 0.58,
+      "bytes": 12389,
+      "features": 5,
+      "added": 5,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 87,
+      "seconds": 0.74,
+      "bytes": 28305,
+      "features": 13,
+      "added": 2,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 88,
+      "seconds": 0.47,
+      "bytes": 2453,
+      "features": 2,
+      "added": 1,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 89,
+      "seconds": 1.52,
+      "bytes": 153229,
+      "features": 15,
+      "added": 1,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 90,
+      "seconds": 0.81,
+      "bytes": 50710,
+      "features": 13,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 91,
+      "seconds": 0.39,
+      "bytes": 294,
+      "features": 0,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 92,
+      "seconds": 0.44,
+      "bytes": 294,
+      "features": 0,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 93,
+      "seconds": 0.43,
+      "bytes": 294,
+      "features": 0,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 94,
+      "seconds": 0.45,
+      "bytes": 294,
+      "features": 0,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 95,
+      "seconds": 0.43,
+      "bytes": 9921,
+      "features": 3,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 96,
+      "seconds": 0.6,
+      "bytes": 16250,
+      "features": 7,
+      "added": 7,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 97,
+      "seconds": 0.41,
+      "bytes": 1630,
+      "features": 5,
+      "added": 5,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 98,
+      "seconds": 0.38,
+      "bytes": 720,
+      "features": 3,
+      "added": 3,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 99,
+      "seconds": 0.59,
+      "bytes": 11588,
+      "features": 18,
+      "added": 18,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 100,
+      "seconds": 0.44,
+      "bytes": 5061,
+      "features": 9,
+      "added": 9,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 101,
+      "seconds": 0.4,
+      "bytes": 1198,
+      "features": 2,
+      "added": 2,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 102,
+      "seconds": 0.38,
+      "bytes": 420,
+      "features": 1,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 103,
+      "seconds": 0.43,
+      "bytes": 1637,
+      "features": 7,
+      "added": 3,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 104,
+      "seconds": 0.63,
+      "bytes": 26085,
+      "features": 12,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 105,
+      "seconds": 0.72,
+      "bytes": 62390,
+      "features": 6,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 106,
+      "seconds": 0.75,
+      "bytes": 66850,
+      "features": 11,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 107,
+      "seconds": 0.4,
+      "bytes": 294,
+      "features": 0,
+      "added": 0,
+      "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 108,
+      "seconds": 0.37,
+      "bytes": 294,
+      "features": 0,
+      "added": 0,
+      "result": "ok"
     }
   ],
   "last_run": {
-    "requests": 13,
-    "bytes": 182510,
-    "elapsed_seconds": 160.9,
+    "requests": 24,
+    "bytes": 452894,
+    "elapsed_seconds": 133.5,
     "probe": false
   }
 }
