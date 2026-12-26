@@ -2,9 +2,9 @@
   "layers": {
     "launches": {
       "next_tile": 109,
-      "delay_seconds": 17.33,
+      "delay_seconds": 39.66,
       "successes": 109,
-      "failures": 75
+      "failures": 76
     },
     "rivers": {
       "next_tile": 0,
@@ -20,15 +20,6 @@
     }
   },
   "history": [
-    {
-      "layer": "launches",
-      "tile": 36,
-      "seconds": 0.45,
-      "bytes": 0,
-      "features": 0,
-      "added": 0,
-      "result": "HTTP Error 502: Bad Gateway"
-    },
     {
       "layer": "launches",
       "tile": 36,
@@ -1099,12 +1090,21 @@
       "features": 0,
       "added": 0,
       "result": "ok"
+    },
+    {
+      "layer": "launches",
+      "tile": 109,
+      "seconds": 0.35,
+      "bytes": 0,
+      "features": 0,
+      "added": 0,
+      "result": "<urlopen error [Errno 101] Network is unreachable>"
     }
   ],
   "last_run": {
-    "requests": 24,
-    "bytes": 452894,
-    "elapsed_seconds": 133.5,
+    "requests": 1,
+    "bytes": 0,
+    "elapsed_seconds": 5.4,
     "probe": false
   }
 }
