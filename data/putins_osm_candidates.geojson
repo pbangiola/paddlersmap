@@ -38002,6 +38002,56 @@
         "description": null,
         "match_type": "launch_name"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.2522832,
+          41.8871645
+        ]
+      },
+      "properties": {
+        "id": "osm-node-13510825506",
+        "name": "Prairie Landing Golf Club Practice Facility",
+        "source": "OpenStreetMap",
+        "source_url": "https://www.openstreetmap.org/node/13510825506",
+        "verification": "candidate_review",
+        "access": "unknown",
+        "waterway": null,
+        "leisure": "golf_course",
+        "canoe": null,
+        "kayak": null,
+        "sport": null,
+        "description": null,
+        "match_type": "launch_name"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.25184445454546,
+          41.88663990909091
+        ]
+      },
+      "properties": {
+        "id": "osm-way-344112559",
+        "name": "Prairie Landing Golf Club",
+        "source": "OpenStreetMap",
+        "source_url": "https://www.openstreetmap.org/way/344112559",
+        "verification": "candidate_review",
+        "access": "unknown",
+        "waterway": null,
+        "leisure": null,
+        "canoe": null,
+        "kayak": null,
+        "sport": null,
+        "description": null,
+        "match_type": "launch_name"
+      }
     }
   ]
 }
