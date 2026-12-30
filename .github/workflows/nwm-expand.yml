@@ -11,7 +11,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: expand-nwm-connections
+  group: nwm-gauge-data
   cancel-in-progress: false
 jobs:
   expand:

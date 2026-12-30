@@ -1,4 +1,4 @@
-name: NWM prototype tests
+name: NWM map tests
 on:
   pull_request:
     paths:

@@ -7,7 +7,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: refresh-nwm-observations
+  group: nwm-gauge-data
   cancel-in-progress: false
 jobs:
   refresh:

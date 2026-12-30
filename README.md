@@ -41,7 +41,9 @@ The [Mississippi reservoir/lake pass](docs/nwm/reservoirs.md) identifies NOAA wa
 - Verified routing: bounded daily expansion across rotating seed windows, reusing committed topology and raw checkpoints.
 - Static connected geometry: cached separately from changing flow values; only confirmed reach IDs are retrieved.
 
-Automated jobs change NWM outputs only and dispatch GitHub Pages deployment explicitly. They do not replace the original production/source datasets. No national whole-network geometry download is required.
+Scheduled jobs change NWM outputs only and dispatch GitHub Pages deployment explicitly. They do not replace the original production/source datasets. No national whole-network geometry download is required.
+
+The active Actions workflows are listed in [workflow maintenance](docs/archive/workflows/README.md). Older regional/EDNA/3DHP and name-based graph workflows have been retired from `.github/workflows/`; their definitions and source datasets are retained for reproducibility. The dedicated NWM observation refresh is the only scheduled endpoint-observation refresh apart from verified-path expansion.
 
 See [NWM execution and source documentation](docs/nwm/README.md), [primary-map validation](docs/nwm/primary-validation/README.md), and [original launch reconciliation](docs/nwm/launch-reconciliation.json). The scripts record incomplete coverage and source gaps rather than inventing measurements or connections.
 
