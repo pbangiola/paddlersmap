@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paddler’s Map · Cartography lab</title>
+<link rel="stylesheet" href="web/cartography/lab.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span class="mark" aria-hidden="true">≋</span><span>Paddler’s Map</span></div>
+  <span class="edition">Cartography lab</span>
+</header>
+<main>
+  <section class="intro">
+    <div><p class="eyebrow">A study in river cartography</p><h1>Let the water<br class="headline-break"> draw the map.</h1></div>
+    <p class="intro-copy">Three visual treatments of the same NOAA river network. Compare the linework and hierarchy first, then switch on recorded flow conditions.</p>
+  </section>
+  <section class="controls" aria-label="Map comparison controls">
+    <div class="control-group"><span class="control-label">Scale</span><div class="segmented" id="scales" role="group" aria-label="Scale"></div></div>
+    <div class="control-group"><span class="control-label">Color</span><div class="segmented" id="modes" role="group" aria-label="Color"><button data-mode="geometry" aria-pressed="true">River network</button><button data-mode="flow" aria-pressed="false">Recorded flow</button></div></div>
+    <div class="control-group"><span class="control-label">Line density</span><select id="density" aria-label="Line density"><option value="0">Full detail</option><option value="1">Main channels</option><option value="2">Sparser</option></select></div>
+    <div class="control-group last"><span class="control-label">View</span><select id="focus" aria-label="View"><option value="all">Compare all</option><option value="atlas">Naturalist’s atlas</option><option value="watershed">Living watershed</option><option value="instrument">Modern instrument</option></select></div>
+  </section>
+  <section class="map-heading">
+    <div><h2 id="place">Contiguous United States</h2><p id="extent">Loading the committed NOAA snapshots…</p></div>
+    <div class="map-actions">
+      <label class="toggle"><input id="points" type="checkbox"> Gauges &amp; launches</label>
+      <div class="zoom-controls"><button id="minus" aria-label="Zoom out" title="Zoom out">−</button><button id="reset" title="Reset view">Reset</button><button id="plus" aria-label="Zoom in" title="Zoom in">+</button></div>
+    </div>
+  </section>
+  <div id="loading" role="status">Reading existing NOAA river geometry…</div>
+  <div id="cards" class="cards" aria-label="Three synchronized maps" aria-busy="true"></div>
+  <section class="lower">
+    <div class="reading">
+      <h3>Reading the map</h3>
+      <div id="legend" class="legend"></div>
+      <p id="legend-note">Line width represents stream order. The three palettes differentiate small and large rivers, not drainage-basin boundaries.</p>
+    </div>
+    <div class="details" id="inspection" aria-live="polite"><h3>Inspect a waterway</h3><p>Select a visible river or marker on any map; all three views will highlight the same feature.</p></div>
+  </section>
+  <footer><p id="data-note">Historical repository snapshots. NOAA NWM / NWPS · curated launch records.</p><p>Cartographic study only — not current water conditions, navigability, or launch access guidance. No roads or political borders are shown.</p></footer>
+</main>
+<script type="module" src="web/cartography/lab.mjs"></script>
+</body>
+</html>
