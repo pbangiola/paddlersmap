@@ -1,8 +1,61 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paddler’s Map — NOAA river flows</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paddler’s Map — river flows</title>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<style>body{margin:0;font:14px system-ui;color:#17252c}header{padding:12px;background:#f4f5f1;display:flex;gap:16px;align-items:center;flex-wrap:wrap}h1{font-size:20px;margin:0}#map{height:78vh;min-height:360px}details{margin:8px 12px}summary{cursor:pointer}#anomaly-legend span{display:inline-flex;align-items:center;margin:4px 12px 4px 0}#anomaly-legend img{width:20px;height:20px;margin-right:4px}footer{padding:12px}#legend{display:flex;gap:12px;flex-wrap:wrap}.swatch{display:inline-block;width:18px;height:8px;margin-right:4px}#status{padding:8px 12px;background:#fff4d6}.maplibregl-popup-content{max-height:40vh;overflow:auto;white-space:pre-line}</style></head>
-<body><header><h1>Paddler’s Map — river flows</h1><a href="about.html">About the map</a><label><input id="show-gauges" type="checkbox" checked> Connected gauges</label><label><input id="gauge-colors" type="checkbox" checked> Observed gauge colors</label><label><input id="launches" type="checkbox" checked> Launch locations</label><label><input id="reservoirs" type="checkbox" checked> Reservoir/lake estimates</label><button id="pepin">Mississippi: Lake Pepin</button><label><input id="noaa-comparison" type="checkbox"> NOAA 7-day anomaly comparison</label><button id="chicago">Chicago region</button><button id="conus">Contiguous US</button><button id="alaska">Alaska</button><button id="hawaii">Hawaii</button><button id="prvi">Puerto Rico / USVI</button><label><input id="national-geometry" type="checkbox" checked> National geometry</label></header>
-<p id="national-error" role="status" hidden>Some NOAA geometry tiles could not load. Coverage may be incomplete; reload to retry.</p><p id="basemap-note" hidden>Basemap unavailable. NOAA river geometry and launch locations still load.</p><div id="map"></div>
-<footer><div id="legend"><span><i class="swatch" style="background:#85512c"></i>Low</span><span><i class="swatch" style="background:#0867d9"></i>Average</span><span><i class="swatch" style="background:#f0cf31"></i>Elevated</span><span><i class="swatch" style="background:#cf2929"></i>High</span><span><i class="swatch" style="background:#88929b"></i>Unavailable</span></div><section id="anomaly-legend" hidden aria-label="NOAA 7-day anomaly legend"></section><p id="comparison-note" hidden>NOAA’s comparison layer shows categories based on 7-day average flow, with NOAA’s own colors. It differs from our scale of the latest published discharge. Switch comparison off to inspect our numerical anchors.</p><p id="updated">NOAA data update: unavailable</p><p>Relative flow conditions · gap colors and reservoir tints may be inferred · not a navigability rating. <a href="about.html">How the map works</a></p><details id="map-details"><summary>Technical details and data status</summary><div id="national-overview" role="status">Loading national flow snapshot…</div><div id="national-reservoir-status" role="status">Loading national expansion coverage…</div><div id="reservoir-status" role="status">Loading Mississippi waterbodies…</div><div id="gauge-status" role="status">Loading observed assignments…</div><div id="live-status" role="status"></div><div id="status" role="status">Loading river data…</div></details></footer>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script type="module" src="web/nwm/map.mjs"></script></body></html>
+<link rel="stylesheet" href="web/nwm/watershed.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="identity"><h1>Paddler’s Map</h1><span>River conditions</span></div>
+  <nav aria-label="Map regions">
+    <button id="conus">United States</button><button id="chicago">Chicago</button>
+    <details class="region-menu"><summary>More regions</summary><div><button id="pepin">Lake Pepin</button><button id="alaska">Alaska</button><button id="hawaii">Hawaii</button><button id="prvi">Puerto Rico / USVI</button></div></details>
+  </nav>
+  <details class="layer-menu"><summary>Layers</summary><div>
+    <label><input id="gauge-colors" type="checkbox" checked> Gauge-bracketed colors</label>
+    <label><input id="show-gauges" type="checkbox" checked> Gauge markers (zoom in)</label>
+    <label><input id="launches" type="checkbox" checked> Launch locations (zoom in)</label>
+    <label><input id="reservoirs" type="checkbox" checked> Lake / reservoir estimates</label>
+    <label><input id="national-geometry" type="checkbox" checked> NOAA background geometry</label>
+    <label><input id="noaa-comparison" type="checkbox"> NOAA 7-day comparison</label>
+  </div></details>
+</header>
+<main>
+  <section class="map-shell" aria-label="River conditions map">
+    <div id="map" aria-label="Interactive map of river conditions"></div>
+    <div class="map-notices">
+      <p id="national-error" role="status" hidden>Some NOAA geometry tiles are unavailable; coverage may be incomplete.</p>
+      <p id="basemap-note" hidden>Context map unavailable. NOAA geometry and flow colors load separately.</p>
+    </div>
+    <div class="legend-panel" aria-label="Relative flow legend">
+      <div id="legend"><div class="legend-title">Relative flow conditions</div>
+        <div class="flow-ramp"></div>
+        <div class="flow-labels"><span>Low</span><span>Average</span><span>Elevated</span><span>High</span></div>
+        <div class="legend-missing"><i></i> No flow data <span class="legend-gauge">◯ Gauge</span><span class="legend-launch">● Launch</span></div>
+      </div>
+      <section id="anomaly-legend" hidden aria-label="NOAA 7-day anomaly legend"></section>
+      <p id="comparison-note" hidden>NOAA 7-day comparison uses its own categories.</p>
+    </div>
+  </section>
+  <footer>
+    <div class="status-strip">
+      <p id="updated">NOAA overview: loading…</p><p id="map-status" role="status">Loading river conditions…</p>
+      <a href="about.html">About the map</a>
+    </div>
+    <p class="qualification">Conditions are relative to published references; modeled and gauge-bracketed colors are estimates, not a navigability rating. Select a river or marker for its data source and timestamp.</p>
+    <details id="map-details"><summary>Technical details and data status</summary>
+      <div id="national-overview" role="status">Loading national flow snapshot…</div>
+      <div id="national-reservoir-status" role="status">Loading national expansion coverage…</div>
+      <div id="reservoir-status" role="status">Loading waterbodies…</div>
+      <div id="gauge-status" role="status">Loading gauge observations…</div>
+      <div id="live-status" role="status"></div>
+      <div id="status" role="status">Loading launch data…</div>
+    </details>
+  </footer>
+</main>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script type="module" src="web/nwm/map.mjs"></script>
+</body></html>

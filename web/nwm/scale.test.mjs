@@ -35,6 +35,6 @@ test('national geometry uses bounded NOAA tiles with scale-aware stream detail',
     const [layer]=JSON.parse(url.searchParams.get('dynamicLayers'));
     assert.equal(layer.minScale,0);
     assert.equal(layer.definitionExpression,'strm_order >= '+order);
-    assert.deepEqual(layer.drawingInfo.renderer.symbol.color,[136,146,155,255]);
+    assert.deepEqual(layer.drawingInfo.renderer.symbol.color,[149,162,155,255]);
   }
 });

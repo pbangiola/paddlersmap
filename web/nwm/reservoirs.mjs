@@ -59,7 +59,7 @@ export function interpolateReservoirs(data,waterbodies,topology,maxDepth=50){
   const {mode,up,down,perReach}=chosen,position=(mean(up)+mean(down))/2;
   for(const [id,a] of perReach){const f=features.get(id);if(!f)continue;
    // Preserve all real colors and all underlying discharge/reference/observation values.
-   if(finite(f.properties.scale_position)||f.properties.color_source==='Observed gauge-to-gauge'&&finite(f.properties.observed_position))continue;
+   if(finite(f.properties.scale_position)||f.properties.geometry_provenance||f.properties.color_source==='Observed gauge-to-gauge'&&finite(f.properties.observed_position))continue;
    if(estimates.has(id)){estimates.set(id,null);continue;} // Overlapping waterbody claims are withheld.
    estimates.set(id,{position:a.position,waterbody_id:p.waterbody_id,name:p.name,up:a.up.map(v=>v.id),down:a.down.map(v=>v.id),mode});
   }
@@ -68,7 +68,7 @@ export function interpolateReservoirs(data,waterbodies,topology,maxDepth=50){
  return {waterbodies:{type:'FeatureCollection',features:bodies},estimates};
 }
 export function applyReservoirColors(data,estimates){
- return {...data,features:data.features.map(f=>{const e=estimates.get(String(f.properties.feature_id));if(!e)return f;
+ return {...data,features:data.features.map(f=>{const e=estimates.get(String(f.properties.feature_id));if(!e||f.properties.geometry_provenance)return f;
   return {...f,properties:{...f.properties,color:color(e.position),color_source:'Inferred reservoir color',inferred_position:e.position,reservoir_id:e.waterbody_id,reservoir_name:e.name,anchor_mode:e.mode,gap_upstream:e.up.join(', '),gap_downstream:e.down.join(', '),inference_method:'Directed channel-distance interpolation across NOAA waterbody'}};
  })};
 }
