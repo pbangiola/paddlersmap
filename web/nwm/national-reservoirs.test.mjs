@@ -2,9 +2,9 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {selectShards,combineReservoirData,freshFlow} from './national-reservoirs.mjs';
 import {WIDTH,NOAA_LINE_POINTS,NOAA_EXPORT_DPI,lineLayer,TIERS} from './policy.mjs';
 import {geometryTileUrl,DOMAINS} from './national.mjs';
-test('our colored lines match the verified NOAA 1-point symbol at explicit 96 DPI at every tier',()=>{
- assert.equal(NOAA_LINE_POINTS,1);assert.equal(NOAA_EXPORT_DPI,96);assert.equal(WIDTH,4/3);assert.equal(lineLayer('test','source').paint['line-width'],4/3);assert.ok(TIERS.every(t=>t.width===4/3));
- const u=new URL(geometryTileUrl(DOMAINS[0],6));assert.equal(u.searchParams.get('dpi'),'96');assert.equal(JSON.parse(u.searchParams.get('dynamicLayers'))[0].drawingInfo.renderer.symbol.width,1);
+test('cartographic widths vary by stream order and zoom; NOAA exports use explicit DPI',()=>{
+ assert.equal(NOAA_LINE_POINTS,1);assert.equal(NOAA_EXPORT_DPI,96);assert.equal(WIDTH,4/3);assert.deepEqual(lineLayer('test','source').paint['line-width'].slice(0,3),['interpolate',['linear'],['zoom']]);assert.ok(TIERS.every(t=>t.width===4/3));
+ const u=new URL(geometryTileUrl(DOMAINS[0],6));assert.equal(u.searchParams.get('dpi'),'96');assert.equal(JSON.parse(u.searchParams.get('dynamicLayers'))[0].drawingInfo.renderer.symbol.width,.75);
 });
 test('viewport queries honor the same order policy, bounds and batch limit',()=>{
  const m={shards:[{key:'big',bbox:[0,0,2,2],order:8},{key:'small',bbox:[0,0,1,1],order:2},{key:'far',bbox:[20,20,21,21],order:8}]};

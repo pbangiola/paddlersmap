@@ -1,5 +1,6 @@
 import {zoomPolicy,lineLayer} from './policy.mjs';
 import {rivers} from './scale.mjs';
+import {riverBefore} from './cartography.mjs';
 const STATIC='https://maps.water.noaa.gov/server/rest/services/reference/static_nwm_flowlines/FeatureServer/0';
 const FLOW='https://maps.water.noaa.gov/server/rest/services/nwm/ana_anomaly/MapServer/0';
 const EMPTY={type:'FeatureCollection',features:[]};
@@ -92,7 +93,7 @@ export async function loadCell(cell,signal){
   let flow=await cached('flow:'+cell.key);
   if(!flow||Date.now()-flow.fetched_at>15*60*1000){
     const records=[];
-    for(let i=0;i<geometry.features.length;i+=limits.flowLimit){
+    try{for(let i=0;i<geometry.features.length;i+=limits.flowLimit){
       const ids=geometry.features.slice(i,i+limits.flowLimit).map(f=>f.properties.feature_id);
       const where='feature_id IN ('+ids.map(id=>"'"+id.replaceAll("'","''")+"'").join(',')+')';
       const data=await arcgis(FLOW+'/query',{where,outFields:'feature_id,latest_flow,prcntle_10,prcntle_25,prcntle_75,update_time',returnGeometry:false},signal);
@@ -101,36 +102,45 @@ export async function loadCell(cell,signal){
       for(const feature of data.features){const record=normalize(feature.attributes);if(!expected.has(record.feature_id)||seen.has(record.feature_id))throw new Error('NOAA returned unexpected or duplicate feature IDs');seen.add(record.feature_id);records.push(record);}
     }
     flow={records,fetched_at:Date.now()};await save('flow:'+cell.key,flow);
+    }catch(error){if(signal?.aborted)throw error;return {...rivers(geometry,[]),flow_error:error.message};}
   }
   const floodById=new Map(geometry.features.map(f=>[f.properties.feature_id,f.properties.flood]));
   return rivers(geometry,flow.records.map(record=>({...record,flood:floodById.get(record.feature_id)})));
 }
 export function attachLiveColors(map,onStatus,onData=()=>{},loader=loadCell){
   map.addSource('nwm-live',{type:'geojson',data:EMPTY});
-  map.addLayer(lineLayer('nwm-live','nwm-live',{minzoom:5}),map.getLayer('launches')?'launches':undefined);
-  let controller,sequence=0;
+  map.addLayer(lineLayer('nwm-live','nwm-live',{minzoom:5}),map.getStyle?riverBefore(map):(map.getLayer('launches')?'launches':undefined));
+  let controller,sequence=0,lastGood=new Map();
+  const publish=features=>{const data={type:'FeatureCollection',features:[...features.values()]};map.getSource('nwm-live').setData(data);onData(data);};
   async function update(){
     controller?.abort();controller=new AbortController();const signal=controller.signal,version=++sequence;
-    map.getSource('nwm-live').setData(EMPTY);onData(EMPTY);
-    if(map.getLayoutProperty('nwm-live','visibility')==='none'){onStatus('Custom flow colors are hidden during NOAA comparison.');return;}
+    if(map.getLayoutProperty('nwm-live','visibility')==='none'){lastGood=new Map();publish(lastGood);onStatus('Custom flow colors are hidden during NOAA comparison.');return;}
     if(map.getZoom()<5){onStatus('National major-river snapshot. Zoom in for more flow colors.');return;}
     const b=map.getBounds();let cells;
     try{cells=cellsForBounds([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()],map.getZoom());}catch(error){onStatus(error.message);return;}
-    if(!cells.length){onStatus('NOAA percentile anchors are unavailable for this region; only eligible observed sections can override gray geometry.');return;}
-    const features=new Map(),dates=new Set();let next=0,completed=0,failed=0;
-    onStatus('Loading NOAA flow colors for this view…');
+    if(!cells.length){lastGood=new Map();publish(lastGood);onStatus('NOAA percentile anchors unavailable for this region; geometry remains visible.');return;}
+    // Keep the prior viewport while new cells load. Fresh geometry and flow
+    // replace matching IDs progressively; never blank the map on movestart.
+    const previous=lastGood,features=new Map(),dates=new Set();let next=0,completed=0,failed=0;
+    onStatus('Updating NOAA colors for this view; previous readings remain until replaced…');
     async function worker(){
       while(next<cells.length&&!signal.aborted){const cell=cells[next++];try{
         const data=await loader(cell,signal);if(version!==sequence)return;
-        for(const feature of data.features){features.set(feature.properties.feature_id,feature);if(feature.properties.noaa_updated_at)dates.add(feature.properties.noaa_updated_at);}
-        const merged={type:'FeatureCollection',features:[...features.values()]};map.getSource('nwm-live').setData(merged);onData(merged);
+        if(data.flow_error)failed++;
+        for(const feature of data.features){const id=String(feature.properties.feature_id);features.set(id,feature);if(feature.properties.noaa_updated_at)dates.add(feature.properties.noaa_updated_at);}
+        lastGood=new Map(features);publish(new Map([...previous,...features]));
       }catch(error){if(signal.aborted)return;failed++;console.warn('NWM flow cell unavailable',cell.key,error.message);}finally{completed++;}
-      if(version===sequence){const available=[...features.values()].filter(f=>f.properties.scale_position!==null).length;onStatus(`${completed}/${cells.length} cells · ${available} colored reaches · ${failed} unavailable cells · NOAA update: ${[...dates].sort().join(', ')||'unavailable'}`);}
-      }
+      if(version===sequence){const available=[...features.values()].filter(f=>f.properties.scale_position!==null).length;onStatus(`${completed}/${cells.length} cells · ${available} colored reaches · ${failed} incomplete cells · NOAA update: ${[...dates].sort().join(', ')||'unavailable'}`);}
+    }
     }
     await Promise.all([worker(),worker(),worker()]);
+    if(version!==sequence)return;
+    // Completed cells are authoritative; keep a previous snapshot only when
+    // retrieval was incomplete, and tell the user rather than synthesizing a flow.
+    if(failed){publish(new Map([...previous,...features]));onStatus(`${completed}/${cells.length} cells · ${failed} incomplete · previous readings may remain (inspect their timestamps)`);}
+    else{lastGood=features;publish(features);}
   }
-  map.on('movestart',()=>{controller?.abort();sequence++;map.getSource('nwm-live').setData(EMPTY);onData(EMPTY);});
+  map.on('movestart',()=>{controller?.abort();sequence++;});
   map.on('moveend',update);document.getElementById('noaa-comparison').addEventListener('change',update);update();
   return {update};
 }

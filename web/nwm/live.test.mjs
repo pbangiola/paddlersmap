@@ -84,3 +84,19 @@ test('obsolete viewport response cannot overwrite current view',async()=>{
   assert.deepEqual(map.getSource('nwm-live').data.features.map(f=>f.properties.feature_id),['current']);
  }finally{globalThis.document=original;}
 });
+
+test('panning retains already loaded river colors until a replacement arrives',async()=>{
+ const original=globalThis.document;globalThis.document={getElementById:()=>({addEventListener(){}})};
+ try{
+  const map=fakeMap(),pending=[];
+  const live=attachLiveColors(map,()=>{},()=>{},()=>new Promise(resolve=>pending.push(resolve)));
+  pending[0]({type:'FeatureCollection',features:[{properties:{feature_id:'retained',scale_position:.5}}]});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(map.getSource('nwm-live').data.features[0].properties.feature_id,'retained');
+  map.events.movestart();assert.equal(map.getSource('nwm-live').data.features[0].properties.feature_id,'retained');
+  const current=live.update();assert.equal(map.getSource('nwm-live').data.features[0].properties.feature_id,'retained');
+  pending[1]({type:'FeatureCollection',features:[{properties:{feature_id:'new',scale_position:.25}}]});
+  await current;
+  assert.deepEqual(map.getSource('nwm-live').data.features.map(f=>f.properties.feature_id),['new']);
+ }finally{globalThis.document=original;}
+});
